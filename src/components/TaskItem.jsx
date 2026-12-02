@@ -1,15 +1,18 @@
+
 import { useState } from "react";
 import { useTasks } from "../context/TaskContext";
+import FavoriteButton from "./FavoriteButton";
+import HideButton from "./HideButton";
 
-function TaskItem({ task
-    // , deleteTask, toggleTask, updateTask 
-}) {
+function TaskItem({ task }) {
     const { deleteTask, toggleTask, updateTask } = useTasks();
+
     const [isEditing, setIsEditing] = useState(false);
     const [newTitle, setNewTitle] = useState(task.title);
 
     function handleSave() {
         if (newTitle.trim() === '') return;
+
         updateTask(task.id, newTitle);
         setIsEditing(false);
     }
@@ -18,15 +21,22 @@ function TaskItem({ task
         <div className="task-item">
             {isEditing ? (
                 <>
-                    <input type="text"
+                    <input
+                        type="text"
                         value={newTitle}
                         onChange={e => setNewTitle(e.target.value)}
                     />
-                    <button onClick={handleSave}>Сохранить</button>
+
+                    <button onClick={handleSave}>
+                        Сохранить
+                    </button>
+
                     <button onClick={() => {
                         setNewTitle(task.title);
                         setIsEditing(false);
-                    }}>Отменить</button>
+                    }}>
+                        Отменить
+                    </button>
                 </>
             ) : (
                 <>
@@ -34,15 +44,25 @@ function TaskItem({ task
                         <span className={task.completed ? 'completed' : ""}>
                             {task.title}
                         </span> &nbsp;
+
                         <b className={`priority ${task.priority}`}>
                             {task.priority}
                         </b>
                     </div>
+
                     <div>
-                        <button onClick={() => setIsEditing(true)}>Изменить</button>
+                        <FavoriteButton taskId={task.id} />
+
+                        <HideButton taskId={task.id} />
+
+                        <button onClick={() => setIsEditing(true)}>
+                            Изменить
+                        </button>
+
                         <button onClick={() => toggleTask(task.id)}>
                             {task.completed ? 'Вернуть' : 'Готово'}
                         </button>
+
                         <button onClick={() => deleteTask(task.id)}>
                             Удалить
                         </button>
@@ -50,7 +70,7 @@ function TaskItem({ task
                 </>
             )}
         </div>
-    )
+    );
 }
 
 export default TaskItem;
