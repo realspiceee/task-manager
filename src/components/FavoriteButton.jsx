@@ -1,24 +1,10 @@
-
-import { useTasks } from "../context/TaskContext";
+import { useTasks } from '../context/TaskContext';
 
 function FavoriteButton({ taskId }) {
-    const { addFavorite, removeFavorite, isFavorite } = useTasks();
-
+    const { isFavorite, toggleFavorite, addFavorite, removeFavorite } = useTasks();
     const favorite = isFavorite(taskId);
-
-    function handleClick() {
-        if (favorite) {
-            removeFavorite(taskId);
-        } else {
-            addFavorite(taskId);
-        }
-    }
-
-    return (
-        <button onClick={handleClick}>
-            {favorite ? '★ Убрать из избранного' : '☆ В избранное'}
-        </button>
-    );
+    const changeFavorite = toggleFavorite || (favorite ? () => removeFavorite(taskId) : () => addFavorite(taskId));
+    return <button className={`icon-button favorite-button ${favorite ? 'selected' : ''}`} onClick={() => changeFavorite(taskId)} aria-label={favorite ? 'Убрать из избранного' : 'Добавить в избранное'} title={favorite ? 'Убрать из избранного' : 'В избранное'}>{favorite ? '★' : '☆'}</button>;
 }
 
 export default FavoriteButton;

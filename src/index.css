@@ -1,91 +1,60 @@
-* {
-  box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #342b30;
+    background: #f5f1ed;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    --bg: #f5f1ed;
+    --surface: #fffdfa;
+    --surface-soft: #faf6f2;
+    --surface-hover: #f4ece8;
+    --text: #342b30;
+    --muted: #93858a;
+    --subtle: #b7a9ad;
+    --border: #eee4df;
+    --accent: #713b53;
+    --accent-hover: #5e2e43;
+    --accent-soft: #f3e8ed;
+    --accent-border: #e7d1da;
+    --rose: #b7798c;
+    --green: #62816b;
+    --green-soft: #eaf1e9;
+    --yellow: #ad8147;
+    --yellow-soft: #f7efe2;
+    --red: #b75d65;
+    --red-soft: #f8e9e8;
+    --shadow: 0 12px 35px rgba(75, 43, 56, .045);
 }
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #f3f4f6;
-  color: #222;
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #211b20;
+    --surface: #2c242b;
+    --surface-soft: #342a32;
+    --surface-hover: #40313b;
+    --text: #f1e8eb;
+    --muted: #b5a3ac;
+    --subtle: #8d7c85;
+    --border: #493943;
+    --accent: #c18a9f;
+    --accent-hover: #d19caf;
+    --accent-soft: #49313f;
+    --accent-border: #634253;
+    --rose: #c18a9f;
+    --green: #91b397;
+    --green-soft: #304236;
+    --yellow: #d4ad72;
+    --yellow-soft: #493c2d;
+    --red: #dc8b8d;
+    --red-soft: #4b3033;
+    --shadow: 0 12px 35px rgba(0, 0, 0, .14);
 }
-.container {
-  max-width: 800px;
-  margin: 50px auto;
-  padding: 20px;
-}
-.navbar {
-  background-color: #315fce;
-  color: white;
-  padding: 18px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.navbar a {
-  color:  white;
-  text-decoration: none;
-  margin-left: 25px;
-}
-h1 {
-  margin-bottom: 25px;
-}
-.task-form {
-  display: flex;
-  gap: 10px;
-}
-input {
-  flex: 1;
-  padding: 13px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-button {
-  padding: 10px 15px;
-  border: none;
-  border-radius: 6px;
-  background: #315fce;
-  color: white;
-  cursor: pointer;
-}
-button:hover {
-  opacity: 0.85;
-}
-.filters {
-  display: flex;
-  gap: 10px;
-  margin: 25px 0;
-}
-.task-list {
-  display: grid;
-  gap: 10px;
-}
-.task-item {
-  background: white;
-  padding: 15px;
-  border-radius: 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-.task-item button {
-  margin-left: 5px;
-}
-.completed {
-  text-decoration: line-through;
-  color: #888;
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.stats div {
-  background-color: white;
-  padding: 25px;
-  border-radius: 8px;
-  text-align: center;
-}
-.stats h2 {
-  font-size: 32px;
-  color: #315fce;
-}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--bg); color: var(--text); transition: background .2s, color .2s; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 2px; }
